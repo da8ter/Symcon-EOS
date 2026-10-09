@@ -198,4 +198,11 @@ $mt->properties['Meters'] = json_encode([['variable' => 80, 'key' => 'house_emr'
 $mt->formUpdates = [];
 check($mt->ImportHistory(48) === true && in_array(['ActionResult', 'caption', '17281 history values imported.'], $mt->formUpdates, true), 'K7: the import pages past the 10000-row archive limit and reports the real count');
 
+// ---------------------------------------------------------------- R1-4: "Active" off stays off
+echo "== Aus bleibt aus (R1-4)\n";
+$server->properties['Active'] = false; $server->ApplyChanges();
+$server->TestConnection(); $server->FetchPlan();
+check($server->status === IS_INACTIVE && !$b->RefreshPlan(), 'R1-4: "Test connection" and "Fetch plan now" keep a switched-off server at 104 and its children idle');
+$server->properties['Active'] = true; $server->ApplyChanges();
+
 echo "\nAlle {$GLOBALS['checks']} Prüfungen bestanden.\n";

@@ -86,6 +86,9 @@ if (!trait_exists('EOSServerStatus')) {
          */
         private function updateServerStatus(bool $defer = false): void
         {
+            if (!$this->ReadPropertyBoolean('Active')) {
+                return; // switched off (104): a button press must not make the server usable for the children again
+            }
             $before = $this->GetStatus();
             $status = !$this->ReadAttributeBoolean('Reachable') ? self::STATUS_UNREACHABLE
                 : (!$this->ReadAttributeBoolean('VersionOk') ? self::STATUS_VERSION
