@@ -14,6 +14,23 @@ declare(strict_types=1);
  * `errno` the curl error number for transport failures (status 0; 7 = no connection,
  * 28 = timeout).
  */
+if (!function_exists('eosRedactSecrets')) {
+    /** Debug output without credentials: values under keys like access_token or api_key become "***". */
+    function eosRedactSecrets(mixed $value, string $key = ''): mixed
+    {
+        if ($key !== '' && $value !== null && $value !== '' && preg_match('/token|api_?key|password|secret/i', $key) === 1) {
+            return '***';
+        }
+        if (!is_array($value)) {
+            return $value;
+        }
+        foreach ($value as $k => $v) {
+            $value[$k] = eosRedactSecrets($v, (string) $k);
+        }
+        return $value;
+    }
+}
+
 if (!class_exists('EOSClient')) {
     class EOSClient
     {
@@ -221,7 +238,9 @@ if (!class_exists('EOSClient')) {
                 $headers[] = 'Content-Type: application/json';
             }
 
-            $this->log('request', $method . ' ' . $url . ($payload !== null ? ' body=' . $this->shorten($payload) : ''));
+            // A path PUT carries a bare value: its key is the last path segment (e.g. .../tibber/access_token).
+            $logged = $payload !== null ? json_encode(eosRedactSecrets($body, basename($path)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
+            $this->log('request', $method . ' ' . $url . ($logged !== null ? ' body=' . $this->shorten((string) $logged) : ''));
 
             $ch = curl_init($url);
             if ($ch === false) {

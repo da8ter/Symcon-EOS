@@ -179,6 +179,17 @@ $windows = eosMerges()[0][2]['elecprice']['elecpricefixed']['elecprice_marketpri
 check(($windows[0]['day_of_week'] ?? null) === 5 && !array_key_exists('day_of_week', $windows[1] ?? []) && !array_key_exists('date', $windows[1] ?? []), 'R1-2: day_of_week goes back to EOS, empty restrictions are not sent: ' . json_encode($windows));
 $server->properties['ElecPriceFixedWindows'] = '[]';
 
+// ---------------------------------------------------------------- R1-6: no credentials in the debug output
+echo "== Debug ohne Zugangsdaten (R1-6)\n";
+eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
+$server->properties['ElecPriceTibberToken'] = 'SECRET-TIBBER'; $server->properties['PvSolcastApiKey'] = 'SECRET-SOLCAST';
+$server->debug = [];
+$server->WriteConfigToEOS();
+$sent = json_encode(eosMerges()[0][2] ?? []);
+check(str_contains($sent, 'SECRET-TIBBER') && !str_contains(implode("\n", $server->debug), 'SECRET-') && str_contains(implode("\n", $server->debug), '"access_token":"***"'), 'R1-6: the token goes to EOS but the debug output shows "***"');
+check(eosRedactSecrets('SECRET', 'access_token') === '***' && eosRedactSecrets(['device_id' => 'ev1', 'api_key' => null]) === ['device_id' => 'ev1', 'api_key' => null], 'R1-6: a path PUT value under a secret key is masked; ids and empty keys stay');
+$server->properties['ElecPriceTibberToken'] = ''; $server->properties['PvSolcastApiKey'] = '';
+
 // ---------------------------------------------------------------- N1, K10, K52a: departure and deadlines
 echo "== Fristen (N1, K10, K52a)\n";
 worldVar(32, 1, $now + 3600, false);
