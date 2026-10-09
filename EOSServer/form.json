@@ -103,7 +103,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.30, "edit": { "type": "NumberSpinner", "digits": 4 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.30, "edit": { "type": "NumberSpinner", "digits": 4 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         },
@@ -124,7 +127,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.0, "edit": { "type": "NumberSpinner", "digits": 4 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.0, "edit": { "type": "NumberSpinner", "digits": 4 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         },
@@ -133,7 +139,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 19, "edit": { "type": "NumberSpinner", "digits": 2 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 19, "edit": { "type": "NumberSpinner", "digits": 2 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         },
@@ -142,7 +151,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.0, "edit": { "type": "NumberSpinner", "digits": 4 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.0, "edit": { "type": "NumberSpinner", "digits": 4 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         },
@@ -151,7 +163,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 0, "edit": { "type": "NumberSpinner", "digits": 2 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 0, "edit": { "type": "NumberSpinner", "digits": 2 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         }
@@ -168,7 +183,10 @@
                             "columns": [
                                 { "name": "start_time", "caption": "Start", "width": "120px", "add": "00:00", "edit": { "type": "ValidationTextBox" } },
                                 { "name": "duration", "caption": "Duration", "width": "160px", "add": "24 hours", "edit": { "type": "ValidationTextBox" } },
-                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.08, "edit": { "type": "NumberSpinner", "digits": 4 } }
+                                { "name": "value", "caption": "Value", "width": "auto", "add": 0.08, "edit": { "type": "NumberSpinner", "digits": 4 } },
+                                { "name": "day_of_week", "caption": "day_of_week", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "date", "caption": "date", "width": "100px", "visible": false, "save": true, "add": "" },
+                                { "name": "locale", "caption": "locale", "width": "100px", "visible": false, "save": true, "add": "" }
                             ],
                             "values": []
                         },

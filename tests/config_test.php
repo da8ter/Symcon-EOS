@@ -164,6 +164,20 @@ check(($body['ems']['startup_delay'] ?? null) === 1, 'S5: startup delay 0 is sen
 eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
 $server->properties['PvPlanes'] = json_encode([['peakpower' => 5.0, 'surface_azimuth' => 180, 'surface_tilt' => 30, 'userhorizon' => '10;20']]);
 check($server->WriteConfigToEOS() === false && eosMerges() === [], 'K54: a horizon with a non-number is refused before anything is sent');
+$server->properties['PvPlanes'] = '[]';
+
+// ---------------------------------------------------------------- R1-2: EOSdash restrictions of price windows survive Load → Write
+echo "== Preisfenster (R1-2)\n";
+eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
+$loaded = (fn () => $this->ConfigToFormValues(['elecprice' => ['elecpricefixed' => ['elecprice_marketprice_amt_kwh' => ['windows' => [
+    ['start_time' => '00:00', 'duration' => '1 day', 'value' => 0.40, 'day_of_week' => 5],
+    ['start_time' => '00:00', 'duration' => '1 day', 'value' => 0.30],
+]]]]]))->call($server);
+$server->properties['ElecPriceFixedWindows'] = json_encode($loaded['list']['ElecPriceFixedWindows']);
+$server->WriteConfigToEOS();
+$windows = eosMerges()[0][2]['elecprice']['elecpricefixed']['elecprice_marketprice_amt_kwh']['windows'] ?? null;
+check(($windows[0]['day_of_week'] ?? null) === 5 && !array_key_exists('day_of_week', $windows[1] ?? []) && !array_key_exists('date', $windows[1] ?? []), 'R1-2: day_of_week goes back to EOS, empty restrictions are not sent: ' . json_encode($windows));
+$server->properties['ElecPriceFixedWindows'] = '[]';
 
 // ---------------------------------------------------------------- N1, K10, K52a: departure and deadlines
 echo "== Fristen (N1, K10, K52a)\n";

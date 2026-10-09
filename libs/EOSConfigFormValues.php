@@ -115,9 +115,13 @@ if (!trait_exists('EOSConfigFormValues')) {
             $rows = [];
             foreach (is_array($windows) ? $windows : [] as $w) {
                 $rows[] = [
-                    'start_time' => (string) ($w['start_time'] ?? ''),
-                    'duration'   => (string) ($w['duration'] ?? ''),
-                    'value'      => (float) ($w['value'] ?? 0),
+                    'start_time'  => (string) ($w['start_time'] ?? ''),
+                    'duration'    => (string) ($w['duration'] ?? ''),
+                    'value'       => (float) ($w['value'] ?? 0),
+                    // Hidden columns: EOSdash restrictions survive Load → Write (EOS replaces the whole list).
+                    'day_of_week' => $w['day_of_week'] ?? null,
+                    'date'        => $w['date'] ?? null,
+                    'locale'      => $w['locale'] ?? null,
                 ];
             }
             return $rows;
