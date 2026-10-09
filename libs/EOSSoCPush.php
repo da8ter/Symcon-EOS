@@ -120,6 +120,12 @@ if (!trait_exists('EOSSoCPush')) {
             return $factor;
         }
 
+        /** Override when socValueForPush() sends a stored value instead: then the source's age does not matter. */
+        protected function socFromSource(): bool
+        {
+            return true;
+        }
+
         public function PushSoC(): bool
         {
             $varId = $this->ReadPropertyInteger('SoCSourceVariable');
@@ -127,7 +133,7 @@ if (!trait_exists('EOSSoCPush')) {
                 return false;
             }
             $maxAge = $this->ReadPropertyInteger('SoCMaxAgeMinutes');
-            if ($maxAge > 0 && $this->eosNow() - (int) (IPS_GetVariable($varId)['VariableUpdated'] ?? 0) > $maxAge * 60) {
+            if ($maxAge > 0 && $this->socFromSource() && $this->eosNow() - (int) (IPS_GetVariable($varId)['VariableUpdated'] ?? 0) > $maxAge * 60) {
                 $this->warnSoCOnce('stale', sprintf($this->Translate('SoC source not updated for more than %d minutes; not sent to EOS'), $maxAge));
                 return false;
             }

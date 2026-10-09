@@ -271,17 +271,23 @@ class EOSVehicle extends IPSModuleStrict
         $this->scheduleControl($active, 'plan');
     }
 
-    /**
-     * "Only while plugged in": the source is trusted only while the car is plugged in,
-     * but EOS still needs a fresh vehicle SoC in every record (else every run aborts),
-     * so an unplugged car keeps reporting its last plugged value.
-     */
     /** Every SoC push also keeps the departure in EOS current (source changes, EOS restarts, passed times). */
     protected function afterSoCPush(): void
     {
         $this->updateDeparture();
     }
 
+    /** An unplugged car sends its stored plugged value, so a sleeping source must not stop the push. */
+    protected function socFromSource(): bool
+    {
+        return !$this->ReadPropertyBoolean('PushOnlyWhenPlugged') || $this->isPlugged() || $this->ReadAttributeString('LastPluggedSoC') === '';
+    }
+
+    /**
+     * "Only while plugged in": the source is trusted only while the car is plugged in,
+     * but EOS still needs a fresh vehicle SoC in every record (else every run aborts),
+     * so an unplugged car keeps reporting its last plugged value.
+     */
     protected function socValueForPush(float $factor): float
     {
         if (!$this->ReadPropertyBoolean('PushOnlyWhenPlugged')) {

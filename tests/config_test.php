@@ -131,6 +131,12 @@ $v = vehicle(); $v->properties['PushOnlyWhenPlugged'] = true; $v->properties['Pl
 $GLOBALS['world'][31]['value'] = false; $GLOBALS['world'][30]['value'] = 0.0;
 setClock($now + 400); $v->PushSoC();
 check(($be->records[$now + 400]['ev1-soc-factor'] ?? null) === 0.4, 'K41: unplugged, the last plugged SoC keeps the vehicle key fresh: ' . json_encode($be->records[$now + 400] ?? null));
+$v->properties['SoCMaxAgeMinutes'] = 60;
+setClock($now + 7200); $v->PushSoC();
+check(($be->records[$now + 7200]['ev1-soc-factor'] ?? null) === 0.4, 'K41b: unplugged, a source asleep for 2 h does not stop the stored value: ' . json_encode($be->records[$now + 7200] ?? null));
+$GLOBALS['world'][31]['value'] = true;
+setClock($now + 7300); $v->PushSoC();
+check(!isset($be->records[$now + 7300]['ev1-soc-factor']), 'K41b: plugged in, the same stale source is still refused');
 setClock($now); $GLOBALS['world'][31]['value'] = true; $GLOBALS['world'][30]['value'] = 40.0;
 
 // ---------------------------------------------------------------- K8: server write keeps the meter keys
