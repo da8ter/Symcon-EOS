@@ -2,7 +2,7 @@
     "id": "{8042C326-0C4E-400A-9973-8AF1F9E59E71}",
     "name": "EOS Server",
     "type": 2,
-    "vendor": "Stephan Sprick",
+    "vendor": "",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [
