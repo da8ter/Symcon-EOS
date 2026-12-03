@@ -1,5 +1,7 @@
 # Symcon-EOS
 
+![Symcon-EOS — Batterie-Kachel mit Fahrplan](https://raw.githubusercontent.com/da8ter/images/main/Symcon-EOS%20Kachel.png)
+
 Symcon-Modulbibliothek für [Akkudoktor-EOS](https://github.com/Akkudoktor-EOS/EOS) (Energy Optimization System).
 
 EOS berechnet aus Prognosen (PV, Strompreis, Last) und Messwerten (SoC, Zählerstände) einen kostenoptimalen
