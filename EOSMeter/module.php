@@ -44,7 +44,7 @@ class EOSMeter extends IPSModuleStrict
         $this->RegisterAttributeInteger('LastPushAttemptTs', 0);
         $this->RegisterAttributeInteger('LastPushTs', 0);
 
-        $this->RegisterVariableInteger('LastPush', $this->Translate('Last push'), $this->eosDateTimePresentation('Repeat'), 10);
+        $this->RegisterVariableInteger('LastPush', $this->Translate('Last push'), $this->eosDateTimePresentation(), 10);
         $this->RegisterVariableInteger('PushedValues', $this->Translate('Values sent (last push)'), $this->eosValuePresentation('Information'), 20);
         $this->RegisterVariableString('LastError', $this->Translate('Last error'), $this->eosValuePresentation('Warning'), 30);
 
