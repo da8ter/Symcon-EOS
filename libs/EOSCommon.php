@@ -153,7 +153,7 @@ if (!trait_exists('EOSCommon')) {
             return $presentation;
         }
 
-        /** $digits only for number variables: Symcon refuses DIGITS on text and booleans. */
+        /** $digits only for number variables: future Symcon versions refuse DIGITS on text and booleans. */
         protected function eosValuePresentation(string $icon = '', string $suffix = '', ?int $digits = null): array
         {
             $presentation = ['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION];
@@ -169,7 +169,7 @@ if (!trait_exists('EOSCommon')) {
             return $presentation;
         }
 
-        /** Date/Time has no ICON parameter; Symcon refuses it. */
+        /** Date/Time has no ICON parameter; future Symcon versions refuse it. */
         protected function eosDateTimePresentation(): array
         {
             return ['PRESENTATION' => VARIABLE_PRESENTATION_DATE_TIME];
