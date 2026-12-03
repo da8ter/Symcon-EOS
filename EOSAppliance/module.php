@@ -98,12 +98,12 @@ class EOSAppliance extends IPSModuleStrict
                 ['Value' => self::EOS_MODE_UNKNOWN, 'Caption' => $this->Translate('Unknown'), 'IconValue' => 'triangle-exclamation', 'Color' => 0x808080, 'IconActive' => true],
             ], JSON_UNESCAPED_UNICODE),
         ], 10);
-        $this->RegisterVariableString('ModeRaw', $this->Translate('Instruction (raw)'), $this->eosValuePresentation('Information'), 20);
-        $this->RegisterVariableBoolean('Running', $this->Translate('Run now'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x008300, 'Execute'), 30);
+        $this->RegisterVariableString('ModeRaw', $this->Translate('Instruction (raw)'), $this->eosValuePresentation('circle-info'), 20);
+        $this->RegisterVariableBoolean('Running', $this->Translate('Run now'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x008300, 'play'), 30);
         $this->RegisterVariableInteger('PlannedStart', $this->Translate('Planned start'), $this->eosDateTimePresentation(), 40);
         $this->RegisterVariableInteger('PlannedEnd', $this->Translate('Planned end'), $this->eosDateTimePresentation(), 50);
         $this->RegisterVariableInteger('Deadline', $this->Translate('Deadline'), $this->eosDateTimePresentation(), 60);
-        $this->RegisterVariableInteger('CyclesCompleted', $this->Translate('Cycles completed today'), $this->eosValuePresentation('Repeat'), 70);
+        $this->RegisterVariableInteger('CyclesCompleted', $this->Translate('Cycles completed today'), $this->eosValuePresentation('arrows-rotate'), 70);
         $this->registerPlanVariables(80);
         $this->registerControlVariables(200);
 

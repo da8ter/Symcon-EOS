@@ -33,7 +33,7 @@ if (!trait_exists('EOSSoCPush')) {
 
         protected function registerSoCVariables(int $position): void
         {
-            $this->RegisterVariableFloat('SoCSent', $this->Translate('SoC sent'), $this->eosValuePresentation('Battery', '', 3), $position);
+            $this->RegisterVariableFloat('SoCSent', $this->Translate('SoC sent'), $this->eosValuePresentation('battery-half', '', 3), $position);
             $this->RegisterVariableInteger('LastPush', $this->Translate('Last push'), $this->eosDateTimePresentation(), $position + 10);
         }
 
