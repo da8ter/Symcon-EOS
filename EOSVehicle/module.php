@@ -90,7 +90,7 @@ class EOSVehicle extends IPSModuleStrict
         $this->RegisterVariableFloat('Factor', $this->Translate('Factor'), $this->eosValuePresentation('Gauge', '', 2), 40);
         $this->RegisterVariableFloat('TargetChargePowerW', $this->Translate('Target charge power'), $this->eosValuePresentation('Electricity', ' W', 0), 50);
         $this->RegisterVariableFloat('TargetChargeCurrentA', $this->Translate('Target charge current'), $this->eosValuePresentation('Electricity', ' A', 1), 60);
-        $this->RegisterVariableInteger('Departure', $this->Translate('Departure'), $this->eosDateTimePresentation('Car'), 70);
+        $this->RegisterVariableInteger('Departure', $this->Translate('Departure'), $this->eosDateTimePresentation(), 70);
         $this->registerPlanVariables(80);
         $this->registerSoCVariables(120);
         $this->registerControlVariables(200);
@@ -325,8 +325,8 @@ class EOSVehicle extends IPSModuleStrict
     protected function manualModeOptions(): array
     {
         return [
-            ['Value' => self::CHARGE_OFF, 'Caption' => $this->Translate('Charging off'), 'Icon' => 'Power', 'Color' => 0x9A9A94, 'IconActive' => true],
-            ['Value' => self::CHARGE_NOW, 'Caption' => $this->Translate('Charge now'), 'Icon' => 'Lightning', 'Color' => 0xE34948, 'IconActive' => true],
+            ['Value' => self::CHARGE_OFF, 'Caption' => $this->Translate('Charging off'), 'IconValue' => 'power-off', 'Color' => 0x9A9A94, 'IconActive' => true],
+            ['Value' => self::CHARGE_NOW, 'Caption' => $this->Translate('Charge now'), 'IconValue' => 'bolt', 'Color' => 0xE34948, 'IconActive' => true],
         ];
     }
 
