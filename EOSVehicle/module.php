@@ -85,12 +85,12 @@ class EOSVehicle extends IPSModuleStrict
             'PRESENTATION' => VARIABLE_PRESENTATION_ENUMERATION,
             'OPTIONS'      => json_encode($this->eosBatteryModeOptions(), JSON_UNESCAPED_UNICODE),
         ], 10);
-        $this->RegisterVariableString('ModeRaw', $this->Translate('Operation mode (raw)'), $this->eosValuePresentation('Information'), 20);
-        $this->RegisterVariableBoolean('ChargingPlanned', $this->Translate('Charging planned'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x4A3AA7, 'Plug'), 30);
-        $this->RegisterVariableFloat('Factor', $this->Translate('Factor'), $this->eosValuePresentation('Gauge', '', 2), 40);
-        $this->RegisterVariableFloat('TargetChargePowerW', $this->Translate('Target charge power'), $this->eosValuePresentation('Electricity', ' W', 0), 50);
-        $this->RegisterVariableFloat('TargetChargeCurrentA', $this->Translate('Target charge current'), $this->eosValuePresentation('Electricity', ' A', 1), 60);
-        $this->RegisterVariableInteger('Departure', $this->Translate('Departure'), $this->eosDateTimePresentation('Car'), 70);
+        $this->RegisterVariableString('ModeRaw', $this->Translate('Operation mode (raw)'), $this->eosValuePresentation('circle-info'), 20);
+        $this->RegisterVariableBoolean('ChargingPlanned', $this->Translate('Charging planned'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x4A3AA7, 'plug'), 30);
+        $this->RegisterVariableFloat('Factor', $this->Translate('Factor'), $this->eosValuePresentation('gauge', '', 2), 40);
+        $this->RegisterVariableFloat('TargetChargePowerW', $this->Translate('Target charge power'), $this->eosValuePresentation('bolt', ' W', 0), 50);
+        $this->RegisterVariableFloat('TargetChargeCurrentA', $this->Translate('Target charge current'), $this->eosValuePresentation('bolt', ' A', 1), 60);
+        $this->RegisterVariableInteger('Departure', $this->Translate('Departure'), $this->eosDateTimePresentation(), 70);
         $this->registerPlanVariables(80);
         $this->registerSoCVariables(120);
         $this->registerControlVariables(200);
@@ -271,17 +271,23 @@ class EOSVehicle extends IPSModuleStrict
         $this->scheduleControl($active, 'plan');
     }
 
-    /**
-     * "Only while plugged in": the source is trusted only while the car is plugged in,
-     * but EOS still needs a fresh vehicle SoC in every record (else every run aborts),
-     * so an unplugged car keeps reporting its last plugged value.
-     */
     /** Every SoC push also keeps the departure in EOS current (source changes, EOS restarts, passed times). */
     protected function afterSoCPush(): void
     {
         $this->updateDeparture();
     }
 
+    /** An unplugged car sends its stored plugged value, so a sleeping source must not stop the push. */
+    protected function socFromSource(): bool
+    {
+        return !$this->ReadPropertyBoolean('PushOnlyWhenPlugged') || $this->isPlugged() || $this->ReadAttributeString('LastPluggedSoC') === '';
+    }
+
+    /**
+     * "Only while plugged in": the source is trusted only while the car is plugged in,
+     * but EOS still needs a fresh vehicle SoC in every record (else every run aborts),
+     * so an unplugged car keeps reporting its last plugged value.
+     */
     protected function socValueForPush(float $factor): float
     {
         if (!$this->ReadPropertyBoolean('PushOnlyWhenPlugged')) {
@@ -319,8 +325,8 @@ class EOSVehicle extends IPSModuleStrict
     protected function manualModeOptions(): array
     {
         return [
-            ['Value' => self::CHARGE_OFF, 'Caption' => $this->Translate('Charging off'), 'Icon' => 'Power', 'Color' => 0x9A9A94, 'IconActive' => true],
-            ['Value' => self::CHARGE_NOW, 'Caption' => $this->Translate('Charge now'), 'Icon' => 'Lightning', 'Color' => 0xE34948, 'IconActive' => true],
+            ['Value' => self::CHARGE_OFF, 'Caption' => $this->Translate('Charging off'), 'IconValue' => 'power-off', 'Color' => 0x9A9A94, 'IconActive' => true],
+            ['Value' => self::CHARGE_NOW, 'Caption' => $this->Translate('Charge now'), 'IconValue' => 'bolt', 'Color' => 0xE34948, 'IconActive' => true],
         ];
     }
 

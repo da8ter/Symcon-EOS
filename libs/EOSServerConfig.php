@@ -94,7 +94,7 @@ if (!trait_exists('EOSServerConfig')) {
                     $merge['measurement'][$field] = array_values(array_unique(array_merge($existing, $keys)));
                 }
             }
-            $this->SendDebug('WriteConfig', json_encode($merge, JSON_UNESCAPED_UNICODE), 0);
+            $this->SendDebug('WriteConfig', (string) json_encode(eosRedactSecrets($merge), JSON_UNESCAPED_UNICODE), 0);
             $res = $this->client()->putConfig($merge);
             if (!$res['ok']) {
                 $this->UpdateFormField('ConfigInfo', 'caption', (string) $res['error']);

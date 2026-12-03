@@ -237,7 +237,8 @@ Entladeleistung.
 E-Auto: Mindest-Ladestrom (6 A), Mindestabstand zwischen Laden Ein/Aus (300 s; in der Wartezeit bleibt der zuletzt
 geschriebene Ladezustand stehen), nicht angesteckt = aus.
 Haushaltsgerät: ein Startimpuls je geplantem Lauf, nur innerhalb der Gnadenfrist nach dem geplanten Start; danach
-sperrt die Instanz weitere Starts für die Laufdauer, auch wenn EOS neu plant. Die Gnadenfrist begrenzt nur späte
+sperrt die Instanz weitere Starts für die Laufdauer, auch wenn EOS neu plant; ein schon gestarteter geplanter Lauf
+startet auch nach der Laufdauer nicht erneut. Die Gnadenfrist begrenzt nur späte
 Starts: ein gestartetes oder laufendes Gerät behält seine Freigabe, auch mit „Stoppen erlauben“. Mit Quellvariable
 „läuft“ fällt die Sperre, wenn das Gerät 5 Minuten nach dem Impuls nicht läuft; dann folgt ein neuer Versuch in der
 Gnadenfrist über die RUN-Aktion oder Option 3, bei erneutem Ausbleiben eine Warnung und kein weiterer. Hängt der

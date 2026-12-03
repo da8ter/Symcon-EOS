@@ -77,17 +77,12 @@ if (!trait_exists('EOSControl')) {
         protected function registerControlVariables(int $position): void
         {
             $this->RegisterVariableBoolean('ControlActive', $this->Translate('Control active'), [
-                'PRESENTATION'  => VARIABLE_PRESENTATION_SWITCH,
-                'ICON_TRUE'     => 'Power',
-                'ICON_FALSE'    => 'Power',
-                'CAPTION_TRUE'  => $this->Translate('On'),
-                'CAPTION_FALSE' => $this->Translate('Off'),
-                'COLOR_TRUE'    => 0x008300,
-                'COLOR_FALSE'   => 0x808080,
+                'PRESENTATION' => VARIABLE_PRESENTATION_SWITCH,
+                'GLOW_COLOR'   => 0x008300,
             ], $position);
             $this->EnableAction('ControlActive');
 
-            $options = [['Value' => self::MANUAL_AUTO, 'Caption' => $this->Translate('Automatic'), 'Icon' => 'Repeat', 'Color' => 0x008300, 'IconActive' => true]];
+            $options = [['Value' => self::MANUAL_AUTO, 'Caption' => $this->Translate('Automatic'), 'IconValue' => 'arrows-rotate', 'Color' => 0x008300, 'IconActive' => true]];
             foreach ($this->manualModeOptions() as $option) {
                 $options[] = $option;
             }
@@ -97,9 +92,9 @@ if (!trait_exists('EOSControl')) {
             ], $position + 10);
             $this->EnableAction('ManualMode');
 
-            $this->RegisterVariableBoolean('FallbackActive', $this->Translate('Fallback active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xFF0000, 'Warning'), $position + 20);
-            $this->RegisterVariableInteger('LastControl', $this->Translate('Last control'), $this->eosDateTimePresentation('Execute'), $position + 30);
-            $this->RegisterVariableString('LastControlResult', $this->Translate('Last control result'), $this->eosValuePresentation('Information'), $position + 40);
+            $this->RegisterVariableBoolean('FallbackActive', $this->Translate('Fallback active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xFF0000, 'triangle-exclamation'), $position + 20);
+            $this->RegisterVariableInteger('LastControl', $this->Translate('Last control'), $this->eosDateTimePresentation(), $position + 30);
+            $this->RegisterVariableString('LastControlResult', $this->Translate('Last control result'), $this->eosValuePresentation('circle-info'), $position + 40);
         }
 
         protected function registerControlTimers(): void

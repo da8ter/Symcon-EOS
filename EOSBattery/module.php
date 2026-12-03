@@ -70,11 +70,11 @@ class EOSBattery extends IPSModuleStrict
             'PRESENTATION' => VARIABLE_PRESENTATION_ENUMERATION,
             'OPTIONS'      => json_encode($this->eosBatteryModeOptions(), JSON_UNESCAPED_UNICODE),
         ], 10);
-        $this->RegisterVariableString('ModeRaw', $this->Translate('Operation mode (raw)'), $this->eosValuePresentation('Information'), 20);
-        $this->RegisterVariableFloat('Factor', $this->Translate('Factor'), $this->eosValuePresentation('Gauge', '', 2), 30);
-        $this->RegisterVariableFloat('TargetChargePowerW', $this->Translate('Target charge power'), $this->eosValuePresentation('Electricity', ' W', 0), 40);
-        $this->RegisterVariableBoolean('DischargeAllowed', $this->Translate('Discharge allowed'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x00A000, 'HollowArrowDown'), 50);
-        $this->RegisterVariableBoolean('GridChargeActive', $this->Translate('Grid charging active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xC000C0, 'Plug'), 60);
+        $this->RegisterVariableString('ModeRaw', $this->Translate('Operation mode (raw)'), $this->eosValuePresentation('circle-info'), 20);
+        $this->RegisterVariableFloat('Factor', $this->Translate('Factor'), $this->eosValuePresentation('gauge', '', 2), 30);
+        $this->RegisterVariableFloat('TargetChargePowerW', $this->Translate('Target charge power'), $this->eosValuePresentation('bolt', ' W', 0), 40);
+        $this->RegisterVariableBoolean('DischargeAllowed', $this->Translate('Discharge allowed'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x00A000, 'arrow-down'), 50);
+        $this->RegisterVariableBoolean('GridChargeActive', $this->Translate('Grid charging active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xC000C0, 'plug'), 60);
         $this->registerPlanVariables(70);
         $this->registerSoCVariables(110);
         $this->registerControlVariables(200);

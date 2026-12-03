@@ -301,7 +301,10 @@ if (!trait_exists('EOSConfigMapper')) {
                 if ($start === '' || $duration === '') {
                     continue;
                 }
-                $windows[] = ['start_time' => $start, 'duration' => $duration, 'value' => (float) ($row['value'] ?? 0)];
+                $windows[] = ['start_time' => $start, 'duration' => $duration, 'value' => (float) ($row['value'] ?? 0)] + array_filter(
+                    ['day_of_week' => $row['day_of_week'] ?? null, 'date' => $row['date'] ?? null, 'locale' => $row['locale'] ?? null],
+                    static fn (mixed $v): bool => $v !== null && $v !== ''
+                );
             }
             if ($windows !== []) {
                 $this->putIfSet($target, [...$path, 'windows'], $windows);

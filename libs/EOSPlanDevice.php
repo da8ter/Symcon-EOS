@@ -58,9 +58,9 @@ if (!trait_exists('EOSPlanDevice')) {
         protected function registerPlanVariables(int $position): void
         {
             $this->RegisterVariableInteger('NextChange', $this->Translate('Next change'), $this->eosDateTimePresentation(), $position);
-            $this->RegisterVariableString('NextMode', $this->Translate('Next mode'), $this->eosValuePresentation('HollowArrowRight'), $position + 10);
-            $this->RegisterVariableBoolean('PlanStale', $this->Translate('Plan stale'), $this->eosBoolPresentation('Current', 'Stale', 0x00A000, 0xFF0000, 'Warning'), $position + 20);
-            $this->RegisterVariableString('PlanJSON', $this->Translate('Plan (JSON)'), $this->eosValuePresentation('Script'), $position + 30);
+            $this->RegisterVariableString('NextMode', $this->Translate('Next mode'), $this->eosValuePresentation('arrow-right'), $position + 10);
+            $this->RegisterVariableBoolean('PlanStale', $this->Translate('Plan stale'), $this->eosBoolPresentation('Current', 'Stale', 0x00A000, 0xFF0000, 'triangle-exclamation'), $position + 20);
+            $this->RegisterVariableString('PlanJSON', $this->Translate('Plan (JSON)'), $this->eosValuePresentation('file-code'), $position + 30);
         }
 
         // ------------------------------------------------------------------ parent / data flow

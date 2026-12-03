@@ -29,6 +29,46 @@ const KL_MESSAGE = 10201, KL_SUCCESS = 10202, KL_NOTIFY = 10203, KL_WARNING = 10
 const VARIABLETYPE_BOOLEAN = 0, VARIABLETYPE_INTEGER = 1, VARIABLETYPE_FLOAT = 2, VARIABLETYPE_STRING = 3;
 const VARIABLE_PRESENTATION_VALUE_PRESENTATION = '{VALUE}', VARIABLE_PRESENTATION_SWITCH = '{SWITCH}',
     VARIABLE_PRESENTATION_SLIDER = '{SLIDER}', VARIABLE_PRESENTATION_ENUMERATION = '{ENUM}', VARIABLE_PRESENTATION_DATE_TIME = '{DATETIME}';
+
+/**
+ * Parameters each presentation accepts, read from Symcon 10.0-10339 (IPS_GetPresentations, 03.12.2026).
+ * 10.0 refuses any other parameter or OPTIONS entry and does not create the variable; 9.1 ignored them.
+ * Keys: presentation => [parameters for all types, per variable type, allowed OPTIONS entries].
+ */
+const PRESENTATION_PARAMETERS = [
+    '{VALUE}' => [
+        ['COLOR', 'CONTENT_COLOR', 'DISPLAY_TYPE', 'ICON', 'PERCENTAGE', 'PREFIX', 'PREVIEW_STYLE', 'SHOW_PREVIEW', 'SUFFIX', 'USAGE_TYPE'],
+        [0 => ['OPTIONS'], 1 => ['DECIMAL_SEPARATOR', 'DIGITS', 'INTERVALS', 'INTERVALS_ACTIVE', 'MAX', 'MIN', 'THOUSANDS_SEPARATOR'],
+         2 => ['DECIMAL_SEPARATOR', 'DIGITS', 'INTERVALS', 'INTERVALS_ACTIVE', 'MAX', 'MIN', 'THOUSANDS_SEPARATOR'], 3 => ['MULTILINE', 'OPTIONS']],
+        ['Caption', 'ColorActive', 'ColorValue', 'ContentColorActive', 'ContentColorValue', 'IconActive', 'IconValue', 'Value'],
+    ],
+    '{SWITCH}'   => [['GLOW_COLOR', 'GLOW_INTENSITY', 'ICON_FALSE', 'ICON_TRUE', 'USAGE_TYPE', 'USE_ICON_FALSE'], [], []],
+    '{ENUM}'     => [['DISPLAY', 'ICON', 'LAYOUT', 'OPTIONS'], [], ['Caption', 'Color', 'IconActive', 'IconValue', 'Value']],
+    '{DATETIME}' => [['DATE', 'DAY_OF_THE_WEEK', 'MONTH_TEXT', 'TIME'], [], []],
+    '{SLIDER}'   => [['CUSTOM_GRADIENT', 'DECIMAL_SEPARATOR', 'DIGITS', 'GRADIENT_TYPE', 'ICON', 'INTERVALS', 'INTERVALS_ACTIVE', 'MAX', 'MIN',
+                      'PERCENTAGE', 'PREFIX', 'STEP_SIZE', 'SUFFIX', 'THOUSANDS_SEPARATOR', 'USAGE_TYPE'], [], []],
+];
+
+/** Throws like Symcon 10.0 when a presentation carries a parameter or OPTIONS entry it does not define. */
+function checkPresentation(int $type, mixed $p, string $ident): void
+{
+    if (!is_array($p)) {
+        return;
+    }
+    [$common, $byType, $optionKeys] = PRESENTATION_PARAMETERS[$p['PRESENTATION'] ?? ''] ?? throw new RuntimeException($ident . ': unknown presentation');
+    $allowed = array_merge(['PRESENTATION'], $common, $byType[$type] ?? []);
+    foreach (array_keys($p) as $key) {
+        if (!in_array($key, $allowed, true)) {
+            throw new RuntimeException($ident . ': parameter ' . $key . ' is not defined for this presentation');
+        }
+    }
+    foreach (json_decode((string) ($p['OPTIONS'] ?? '[]'), true) as $option) {
+        $unknown = array_diff(array_keys($option), $optionKeys);
+        if ($unknown !== []) {
+            throw new RuntimeException($ident . ': OPTIONS entry has unknown sub-parameters ' . implode(', ', $unknown));
+        }
+    }
+}
 const LOCATION_CONTROL_GUID = '{45E97A63-F870-408A-B259-2933F7EABF74}';
 const ARCHIVE_CONTROL_GUID = '{43192F0B-135B-4CE7-A0A7-1475603F3060}';
 
@@ -173,10 +213,10 @@ class IPSModuleStrict
         return $this->attributes[$k];
     }
 
-    protected function RegisterVariableBoolean(string $ident, string $name, mixed $p = '', int $pos = 0): void { $this->variables[$ident] ??= ['type' => 0, 'value' => false, 'name' => $name, 'action' => false, 'setCount' => 0]; }
-    protected function RegisterVariableInteger(string $ident, string $name, mixed $p = '', int $pos = 0): void { $this->variables[$ident] ??= ['type' => 1, 'value' => 0, 'name' => $name, 'action' => false, 'setCount' => 0]; }
-    protected function RegisterVariableFloat(string $ident, string $name, mixed $p = '', int $pos = 0): void { $this->variables[$ident] ??= ['type' => 2, 'value' => 0.0, 'name' => $name, 'action' => false, 'setCount' => 0]; }
-    protected function RegisterVariableString(string $ident, string $name, mixed $p = '', int $pos = 0): void { $this->variables[$ident] ??= ['type' => 3, 'value' => '', 'name' => $name, 'action' => false, 'setCount' => 0]; }
+    protected function RegisterVariableBoolean(string $ident, string $name, mixed $p = '', int $pos = 0): void { checkPresentation(0, $p, $ident); $this->variables[$ident] ??= ['type' => 0, 'value' => false, 'name' => $name, 'action' => false, 'setCount' => 0]; }
+    protected function RegisterVariableInteger(string $ident, string $name, mixed $p = '', int $pos = 0): void { checkPresentation(1, $p, $ident); $this->variables[$ident] ??= ['type' => 1, 'value' => 0, 'name' => $name, 'action' => false, 'setCount' => 0]; }
+    protected function RegisterVariableFloat(string $ident, string $name, mixed $p = '', int $pos = 0): void { checkPresentation(2, $p, $ident); $this->variables[$ident] ??= ['type' => 2, 'value' => 0.0, 'name' => $name, 'action' => false, 'setCount' => 0]; }
+    protected function RegisterVariableString(string $ident, string $name, mixed $p = '', int $pos = 0): void { checkPresentation(3, $p, $ident); $this->variables[$ident] ??= ['type' => 3, 'value' => '', 'name' => $name, 'action' => false, 'setCount' => 0]; }
     protected function EnableAction(string $ident): void { $this->variables[$ident]['action'] = true; }
     protected function SetValue(string $ident, mixed $value): bool
     {

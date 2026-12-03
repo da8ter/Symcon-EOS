@@ -34,13 +34,13 @@ if (!trait_exists('EOSCommon')) {
          * _battery_operation_from_solution) mapped to Symcon enumeration values.
          */
         public const BATTERY_MODES = [
-            'IDLE'                => ['value' => 0, 'discharge' => false, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x9A9A94, 'icon' => 'Sleep'],
-            'SELF_CONSUMPTION'    => ['value' => 1, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0x008300, 'icon' => 'Sun'],
-            'NON_EXPORT'          => ['value' => 2, 'discharge' => false, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x2A78D6, 'icon' => 'Battery'],
-            'PEAK_SHAVING'        => ['value' => 3, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0xEB6834, 'icon' => 'HollowArrowDown'],
-            'GRID_SUPPORT_IMPORT' => ['value' => 4, 'discharge' => false, 'grid' => true,  'chargeFromFactor' => true,  'color' => 0x4A3AA7, 'icon' => 'Plug'],
-            'FORCED_CHARGE'       => ['value' => 5, 'discharge' => false, 'grid' => true,  'chargeFromFactor' => true,  'color' => 0xE34948, 'icon' => 'Lightning'],
-            'GRID_SUPPORT_EXPORT' => ['value' => 6, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0x1BAF7A, 'icon' => 'HollowArrowUp'],
+            'IDLE'                => ['value' => 0, 'discharge' => false, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x9A9A94, 'icon' => 'moon'],
+            'SELF_CONSUMPTION'    => ['value' => 1, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0x008300, 'icon' => 'sun'],
+            'NON_EXPORT'          => ['value' => 2, 'discharge' => false, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x2A78D6, 'icon' => 'battery-half'],
+            'PEAK_SHAVING'        => ['value' => 3, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0xEB6834, 'icon' => 'arrow-down'],
+            'GRID_SUPPORT_IMPORT' => ['value' => 4, 'discharge' => false, 'grid' => true,  'chargeFromFactor' => true,  'color' => 0x4A3AA7, 'icon' => 'plug'],
+            'FORCED_CHARGE'       => ['value' => 5, 'discharge' => false, 'grid' => true,  'chargeFromFactor' => true,  'color' => 0xE34948, 'icon' => 'bolt'],
+            'GRID_SUPPORT_EXPORT' => ['value' => 6, 'discharge' => true,  'grid' => false, 'chargeFromFactor' => false, 'color' => 0x1BAF7A, 'icon' => 'arrow-up'],
         ];
 
         /** Captions in English; translated via locale.json. */
@@ -60,7 +60,7 @@ if (!trait_exists('EOSCommon')) {
             if (isset(self::BATTERY_MODES[$key])) {
                 return self::BATTERY_MODES[$key] + ['id' => $key, 'known' => true];
             }
-            return ['value' => self::EOS_MODE_UNKNOWN, 'discharge' => true, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x808080, 'icon' => 'Warning', 'id' => $key, 'known' => false];
+            return ['value' => self::EOS_MODE_UNKNOWN, 'discharge' => true, 'grid' => false, 'chargeFromFactor' => false, 'color' => 0x808080, 'icon' => 'triangle-exclamation', 'id' => $key, 'known' => false];
         }
 
         /** EOS mode id for a Symcon enumeration value, null for unknown values. */
@@ -81,12 +81,12 @@ if (!trait_exists('EOSCommon')) {
                 $options[] = [
                     'Value'      => $mode['value'],
                     'Caption'    => $this->Translate(self::BATTERY_MODE_CAPTIONS[$id]),
-                    'Icon'       => $mode['icon'],
+                    'IconValue'  => $mode['icon'],
                     'Color'      => $mode['color'],
                     'IconActive' => true,
                 ];
             }
-            $options[] = ['Value' => self::EOS_MODE_UNKNOWN, 'Caption' => $this->Translate('Unknown'), 'Icon' => 'Warning', 'Color' => 0x808080, 'IconActive' => true];
+            $options[] = ['Value' => self::EOS_MODE_UNKNOWN, 'Caption' => $this->Translate('Unknown'), 'IconValue' => 'triangle-exclamation', 'Color' => 0x808080, 'IconActive' => true];
             return $options;
         }
 
@@ -153,7 +153,8 @@ if (!trait_exists('EOSCommon')) {
             return $presentation;
         }
 
-        protected function eosValuePresentation(string $icon = '', string $suffix = '', int $digits = 0): array
+        /** $digits only for number variables: Symcon 10.0 refuses DIGITS on text and booleans. */
+        protected function eosValuePresentation(string $icon = '', string $suffix = '', ?int $digits = null): array
         {
             $presentation = ['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION];
             if ($icon !== '') {
@@ -162,13 +163,16 @@ if (!trait_exists('EOSCommon')) {
             if ($suffix !== '') {
                 $presentation['SUFFIX'] = $suffix;
             }
-            $presentation['DIGITS'] = $digits;
+            if ($digits !== null) {
+                $presentation['DIGITS'] = $digits;
+            }
             return $presentation;
         }
 
-        protected function eosDateTimePresentation(string $icon = 'Clock'): array
+        /** Date/Time has no ICON parameter; Symcon 10.0 refuses it. */
+        protected function eosDateTimePresentation(): array
         {
-            return ['PRESENTATION' => VARIABLE_PRESENTATION_DATE_TIME, 'ICON' => $icon];
+            return ['PRESENTATION' => VARIABLE_PRESENTATION_DATE_TIME];
         }
 
         // ---------------------------------------------------------------- misc

@@ -26,7 +26,7 @@ if (!trait_exists('EOSApplianceStart')) {
             $this->migrateStartedIds($id, $ts);
             if ($now >= $ts + $this->ReadPropertyInteger('StartGraceMinutes') * 60) {
                 // The grace period only limits late starts: a started or running appliance keeps its release.
-                if ($this->startLocked($now) || $this->isRunning()) {
+                if ($this->startLocked($now) || $this->startedFor($ts) || $this->isRunning()) {
                     return $this->desiredAppliance(true, false, $id, $executionTime, $this->Translate('already started'));
                 }
                 // e.g. Symcon restarted hours after the planned start: do not start late.
@@ -40,7 +40,7 @@ if (!trait_exists('EOSApplianceStart')) {
             $this->releaseUnconfirmedLockout($now, $executionTime);
             $degraded = '';
             $start = false;
-            if ($this->startLocked($now)) {
+            if ($this->startLocked($now) || $this->startedFor($ts)) {
                 $degraded = $this->Translate('already started');
             } elseif ($this->isRunning()) {
                 $degraded = $this->Translate('already running');
@@ -215,6 +215,16 @@ if (!trait_exists('EOSApplianceStart')) {
         {
             $pulse = $this->ReadAttributeInteger('StartPulseTs');
             return $pulse > 0 && $now < $pulse + max(1, $this->ReadPropertyInteger('DurationH')) * 3600;
+        }
+
+        /**
+         * A pulse at or after the planned start means this run was started, also once the run
+         * duration is over (a save or restart inside a long grace period must not start it again).
+         * A retry clears the pulse (releaseUnconfirmedLockout); a new cycle has a later start.
+         */
+        private function startedFor(int $ts): bool
+        {
+            return $ts > 0 && $this->ReadAttributeInteger('StartPulseTs') >= $ts;
         }
 
         /** Did the running-source variable change after $since (the appliance ran and finished)? */

@@ -126,10 +126,17 @@ if (!trait_exists('EOSControlDispatch')) {
             ];
         }
 
-        /** The desired state the action/script on change is about: mode, factor and every target value. */
+        /**
+         * The desired state the action/script on change is about: mode, factor and every target value,
+         * plus the row key a device sets (the appliance: RUN@start), so a new cycle runs it again.
+         */
         protected function desiredState(array $desired): string
         {
-            return (string) json_encode(['modeRaw' => (string) ($desired['modeRaw'] ?? ''), 'factor' => $desired['factor'] ?? null, 'targets' => $desired['targets'] ?? []]);
+            $state = ['modeRaw' => (string) ($desired['modeRaw'] ?? ''), 'factor' => $desired['factor'] ?? null, 'targets' => $desired['targets'] ?? []];
+            if (isset($desired['rowKey'])) {
+                $state['rowKey'] = (string) $desired['rowKey'];
+            }
+            return (string) json_encode($state);
         }
 
         protected function changeBindingConfigured(): bool

@@ -15,7 +15,7 @@ Verhalten von EOS 0.4.0rc1, das im Betrieb aufgefallen ist und nicht schon in de
 ## Festpreis: Gebühren und Mehrwertsteuer kommen trotzdem dazu
 
 - **Was:** EOS schlägt `elecfee` (Aufschlag und Prozent) auch auf `ElecPriceFixed` auf (`elecpriceabc.py`). Wer Bruttopreise als Festpreis oder Zeitfenster einträgt, muss `consumption_amt_kwh` und `consumption_percent_amt` auf 0 setzen bzw. `elecfee.provider` leer lassen, sonst zählen Netzentgelte und Mehrwertsteuer doppelt (nicht am Code prüfbar).
-- **Zeitfenster** setzt das Modul als ganze Liste (`ElecPriceFixedWindows` → `elecprice/elecpricefixed/elecprice_marketprice_amt_kwh`, `putWindows()` in `libs/EOSConfigMapper.php`), unverändert so, wie sie im Formular stehen; Dauern in EOS-Schreibweise („2 hours“). Ein Tarif-Fenster über Mitternacht wurde bisher von Hand als zwei Fenster eingetragen; ob EOS ein Fenster über Mitternacht annimmt, ist nicht geprüft.
+- **Zeitfenster** setzt das Modul als ganze Liste (`ElecPriceFixedWindows` → `elecprice/elecpricefixed/elecprice_marketprice_amt_kwh`, `putWindows()` in `libs/EOSConfigMapper.php`), unverändert so, wie sie im Formular stehen – `day_of_week`, `date` und `locale` aus EOSdash laufen als versteckte Spalten mit (EOS ersetzt die ganze Liste, sonst gälte ein Wochenendpreis nach „Laden → Schreiben“ jeden Tag); Dauern in EOS-Schreibweise („2 hours“). Ein Tarif-Fenster über Mitternacht wurde bisher von Hand als zwei Fenster eingetragen; ob EOS ein Fenster über Mitternacht annimmt, ist nicht geprüft.
 
 ## Flacher Preis: zufällige Moduswechsel
 
@@ -30,4 +30,4 @@ Verhalten von EOS 0.4.0rc1, das im Betrieb aufgefallen ist und nicht schon in de
 
 - Eine Symcon-Variable, deren Bedeutung wechselt (etwa ein Cloud-Wert, dessen Index-Reihenfolge sich ändert), verfälscht die Zählerreihe in EOS dauerhaft; EOS hat danach Sprünge in der Messreihe (beobachtet, nicht am Code prüfbar). Solche Quellen nicht als Zähler binden. Eine bereinigte Reihe ersetzt man per `PUT` der ganzen Reihe, nicht durch einzelne Löschungen.
 
-Stand: geprüft gegen den Code am 08.10.2026
+Stand: geprüft gegen den Code am 09.10.2026

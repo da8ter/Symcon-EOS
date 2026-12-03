@@ -350,6 +350,19 @@ $manual = array_map(static fn (array $r): bool => (bool) ($r[1]['Start'] ?? fals
 check(count(array_filter($manual)) <= 1 && end($manual) === false, 'regression: ... also for manual "run": the heartbeat does not send the start again: ' . json_encode($manual));
 unset($GLOBALS['objects'][1081]);
 
+// R1-5: a script-only appliance starts a second RUN cycle that follows without OFF in between
+setClock($now);
+$sc = appliance(1084, ['TargetEnableVariable' => 0, 'ControlScript' => 900]);
+planFor('dishwasher1', 'RUN', 1.0, 60);
+resetWorld(); $sc->ApplyChanges(); $sc->fireOnce();
+setClock($now + 4 * 3600);
+planFor('dishwasher1', 'RUN', 1.0, 60);
+$sc->RefreshPlan(); $sc->fireOnce();
+$starts = array_values(array_filter(array_map(static fn (array $r): bool => (bool) ($r[1]['Start'] ?? false), $GLOBALS['runScripts'])));
+check(count($starts) === 2, 'R1-5: the next RUN cycle (new start, same state) runs the script with Start=true again: ' . count($starts));
+unset($GLOBALS['objects'][1084]);
+setClock($now);
+
 // ---------------------------------------------------------------- regression check: the id owner survives an EOS outage
 echo "== Regression: Geräte-ID-Hoheit bei EOS-Ausfall\n";
 $GLOBALS['registry'] = true; $eos->owners = [];

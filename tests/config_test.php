@@ -131,6 +131,12 @@ $v = vehicle(); $v->properties['PushOnlyWhenPlugged'] = true; $v->properties['Pl
 $GLOBALS['world'][31]['value'] = false; $GLOBALS['world'][30]['value'] = 0.0;
 setClock($now + 400); $v->PushSoC();
 check(($be->records[$now + 400]['ev1-soc-factor'] ?? null) === 0.4, 'K41: unplugged, the last plugged SoC keeps the vehicle key fresh: ' . json_encode($be->records[$now + 400] ?? null));
+$v->properties['SoCMaxAgeMinutes'] = 60;
+setClock($now + 7200); $v->PushSoC();
+check(($be->records[$now + 7200]['ev1-soc-factor'] ?? null) === 0.4, 'K41b: unplugged, a source asleep for 2 h does not stop the stored value: ' . json_encode($be->records[$now + 7200] ?? null));
+$GLOBALS['world'][31]['value'] = true;
+setClock($now + 7300); $v->PushSoC();
+check(!isset($be->records[$now + 7300]['ev1-soc-factor']), 'K41b: plugged in, the same stale source is still refused');
 setClock($now); $GLOBALS['world'][31]['value'] = true; $GLOBALS['world'][30]['value'] = 40.0;
 
 // ---------------------------------------------------------------- K8: server write keeps the meter keys
@@ -158,6 +164,31 @@ check(($body['ems']['startup_delay'] ?? null) === 1, 'S5: startup delay 0 is sen
 eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
 $server->properties['PvPlanes'] = json_encode([['peakpower' => 5.0, 'surface_azimuth' => 180, 'surface_tilt' => 30, 'userhorizon' => '10;20']]);
 check($server->WriteConfigToEOS() === false && eosMerges() === [], 'K54: a horizon with a non-number is refused before anything is sent');
+$server->properties['PvPlanes'] = '[]';
+
+// ---------------------------------------------------------------- R1-2: EOSdash restrictions of price windows survive Load → Write
+echo "== Preisfenster (R1-2)\n";
+eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
+$loaded = (fn () => $this->ConfigToFormValues(['elecprice' => ['elecpricefixed' => ['elecprice_marketprice_amt_kwh' => ['windows' => [
+    ['start_time' => '00:00', 'duration' => '1 day', 'value' => 0.40, 'day_of_week' => 5],
+    ['start_time' => '00:00', 'duration' => '1 day', 'value' => 0.30],
+]]]]]))->call($server);
+$server->properties['ElecPriceFixedWindows'] = json_encode($loaded['list']['ElecPriceFixedWindows']);
+$server->WriteConfigToEOS();
+$windows = eosMerges()[0][2]['elecprice']['elecpricefixed']['elecprice_marketprice_amt_kwh']['windows'] ?? null;
+check(($windows[0]['day_of_week'] ?? null) === 5 && !array_key_exists('day_of_week', $windows[1] ?? []) && !array_key_exists('date', $windows[1] ?? []), 'R1-2: day_of_week goes back to EOS, empty restrictions are not sent: ' . json_encode($windows));
+$server->properties['ElecPriceFixedWindows'] = '[]';
+
+// ---------------------------------------------------------------- R1-6: no credentials in the debug output
+echo "== Debug ohne Zugangsdaten (R1-6)\n";
+eosLoad(['batteries' => ['battery1' => BAT], 'inverters' => INV]);
+$server->properties['ElecPriceTibberToken'] = 'SECRET-TIBBER'; $server->properties['PvSolcastApiKey'] = 'SECRET-SOLCAST';
+$server->debug = [];
+$server->WriteConfigToEOS();
+$sent = json_encode(eosMerges()[0][2] ?? []);
+check(str_contains($sent, 'SECRET-TIBBER') && !str_contains(implode("\n", $server->debug), 'SECRET-') && str_contains(implode("\n", $server->debug), '"access_token":"***"'), 'R1-6: the token goes to EOS but the debug output shows "***"');
+check(eosRedactSecrets('SECRET', 'access_token') === '***' && eosRedactSecrets(['device_id' => 'ev1', 'api_key' => null]) === ['device_id' => 'ev1', 'api_key' => null], 'R1-6: a path PUT value under a secret key is masked; ids and empty keys stay');
+$server->properties['ElecPriceTibberToken'] = ''; $server->properties['PvSolcastApiKey'] = '';
 
 // ---------------------------------------------------------------- N1, K10, K52a: departure and deadlines
 echo "== Fristen (N1, K10, K52a)\n";

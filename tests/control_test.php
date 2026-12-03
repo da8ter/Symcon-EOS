@@ -393,6 +393,16 @@ setClock($now + 4 * 3600);
 $eos->instructions = []; $eos->instruction('dishwasher1', $now + 4 * 3600 - 60, 'RUN'); $eos->freshPlan($now + 4 * 3600 - 30);
 $hw->RefreshPlan(); $hw->fireOnce();
 check(count($GLOBALS['runActions']) === 2, 'K35: after the run duration a new planned start fires again');
+// R1-3: a long grace period outlasts the run duration; a save after the run must not start it again
+$hw->properties['DurationH'] = 1; $hw->properties['StartGraceMinutes'] = 180;
+setClock($now + 4 * 3600 + 65 * 60);
+$hw->ApplyChanges(); $hw->fireOnce(); $hw->ApplyControl(true);
+check(count($GLOBALS['runActions']) === 2, 'R1-3: Apply 65 min after the start (run 1 h, grace 3 h) does not start the finished run again');
+$hw->properties['StartGraceMinutes'] = 30;
+setClock($now + 4 * 3600 + 95 * 60);
+$hw->RefreshPlan(); $hw->fireOnce();
+check(count(array_filter($hw->logs, static fn ($l) => str_contains($l[1], 'missed'))) === 0, 'R1-3: a started run that is over is not reported as a missed start');
+$hw->properties['DurationH'] = 3;
 setClock($now);
 // K1: manual "run" starts on the edge only
 resetWorld();

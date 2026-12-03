@@ -93,17 +93,17 @@ class EOSAppliance extends IPSModuleStrict
         $this->RegisterVariableInteger('Mode', $this->Translate('Instruction'), [
             'PRESENTATION' => VARIABLE_PRESENTATION_ENUMERATION,
             'OPTIONS'      => json_encode([
-                ['Value' => self::MODE_OFF, 'Caption' => $this->Translate('Off'), 'Icon' => 'Power', 'Color' => 0x9A9A94, 'IconActive' => true],
-                ['Value' => self::MODE_RUN, 'Caption' => $this->Translate('Run'), 'Icon' => 'Execute', 'Color' => 0x008300, 'IconActive' => true],
-                ['Value' => self::EOS_MODE_UNKNOWN, 'Caption' => $this->Translate('Unknown'), 'Icon' => 'Warning', 'Color' => 0x808080, 'IconActive' => true],
+                ['Value' => self::MODE_OFF, 'Caption' => $this->Translate('Off'), 'IconValue' => 'power-off', 'Color' => 0x9A9A94, 'IconActive' => true],
+                ['Value' => self::MODE_RUN, 'Caption' => $this->Translate('Run'), 'IconValue' => 'play', 'Color' => 0x008300, 'IconActive' => true],
+                ['Value' => self::EOS_MODE_UNKNOWN, 'Caption' => $this->Translate('Unknown'), 'IconValue' => 'triangle-exclamation', 'Color' => 0x808080, 'IconActive' => true],
             ], JSON_UNESCAPED_UNICODE),
         ], 10);
-        $this->RegisterVariableString('ModeRaw', $this->Translate('Instruction (raw)'), $this->eosValuePresentation('Information'), 20);
-        $this->RegisterVariableBoolean('Running', $this->Translate('Run now'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x008300, 'Execute'), 30);
-        $this->RegisterVariableInteger('PlannedStart', $this->Translate('Planned start'), $this->eosDateTimePresentation('Clock'), 40);
-        $this->RegisterVariableInteger('PlannedEnd', $this->Translate('Planned end'), $this->eosDateTimePresentation('Clock'), 50);
-        $this->RegisterVariableInteger('Deadline', $this->Translate('Deadline'), $this->eosDateTimePresentation('Alert'), 60);
-        $this->RegisterVariableInteger('CyclesCompleted', $this->Translate('Cycles completed today'), $this->eosValuePresentation('Repeat'), 70);
+        $this->RegisterVariableString('ModeRaw', $this->Translate('Instruction (raw)'), $this->eosValuePresentation('circle-info'), 20);
+        $this->RegisterVariableBoolean('Running', $this->Translate('Run now'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0x008300, 'play'), 30);
+        $this->RegisterVariableInteger('PlannedStart', $this->Translate('Planned start'), $this->eosDateTimePresentation(), 40);
+        $this->RegisterVariableInteger('PlannedEnd', $this->Translate('Planned end'), $this->eosDateTimePresentation(), 50);
+        $this->RegisterVariableInteger('Deadline', $this->Translate('Deadline'), $this->eosDateTimePresentation(), 60);
+        $this->RegisterVariableInteger('CyclesCompleted', $this->Translate('Cycles completed today'), $this->eosValuePresentation('arrows-rotate'), 70);
         $this->registerPlanVariables(80);
         $this->registerControlVariables(200);
 
@@ -293,8 +293,8 @@ class EOSAppliance extends IPSModuleStrict
     protected function manualModeOptions(): array
     {
         return [
-            ['Value' => self::MODE_OFF, 'Caption' => $this->Translate('Off'), 'Icon' => 'Power', 'Color' => 0x9A9A94, 'IconActive' => true],
-            ['Value' => self::MODE_RUN, 'Caption' => $this->Translate('Run'), 'Icon' => 'Execute', 'Color' => 0x008300, 'IconActive' => true],
+            ['Value' => self::MODE_OFF, 'Caption' => $this->Translate('Off'), 'IconValue' => 'power-off', 'Color' => 0x9A9A94, 'IconActive' => true],
+            ['Value' => self::MODE_RUN, 'Caption' => $this->Translate('Run'), 'IconValue' => 'play', 'Color' => 0x008300, 'IconActive' => true],
         ];
     }
 
