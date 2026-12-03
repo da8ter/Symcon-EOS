@@ -69,15 +69,15 @@ class EOSServer extends IPSModuleStrict
         // Device id => owning device instance (ClaimDevice): one owner per id at this server.
         $this->RegisterAttributeString('DeviceOwners', '{}');
 
-        $this->RegisterVariableBoolean('Connected', $this->Translate('Connected'), $this->eosBoolPresentation('Offline', 'Online', 0xFF0000, 0x00A000, 'Network'), 10);
-        $this->RegisterVariableString('Version', $this->Translate('EOS version'), $this->eosValuePresentation('Information'), 20);
+        $this->RegisterVariableBoolean('Connected', $this->Translate('Connected'), $this->eosBoolPresentation('Offline', 'Online', 0xFF0000, 0x00A000, 'network-wired'), 10);
+        $this->RegisterVariableString('Version', $this->Translate('EOS version'), $this->eosValuePresentation('circle-info'), 20);
         $this->RegisterVariableInteger('LastRun', $this->Translate('Last run'), $this->eosDateTimePresentation(), 30);
-        $this->RegisterVariableString('PlanID', $this->Translate('Plan ID'), $this->eosValuePresentation('Script'), 40);
+        $this->RegisterVariableString('PlanID', $this->Translate('Plan ID'), $this->eosValuePresentation('file-code'), 40);
         $this->RegisterVariableInteger('PlanValidUntil', $this->Translate('Plan valid until'), $this->eosDateTimePresentation(), 50);
-        $this->RegisterVariableFloat('TotalCosts', $this->Translate('Total costs'), $this->eosValuePresentation('Euro', ' €', 2), 60);
-        $this->RegisterVariableFloat('TotalRevenues', $this->Translate('Total revenues'), $this->eosValuePresentation('Euro', ' €', 2), 70);
-        $this->RegisterVariableFloat('Balance', $this->Translate('Balance'), $this->eosValuePresentation('Euro', ' €', 2), 80);
-        $this->RegisterVariableString('LastError', $this->Translate('Last error'), $this->eosValuePresentation('Warning'), 90);
+        $this->RegisterVariableFloat('TotalCosts', $this->Translate('Total costs'), $this->eosValuePresentation('euro-sign', ' €', 2), 60);
+        $this->RegisterVariableFloat('TotalRevenues', $this->Translate('Total revenues'), $this->eosValuePresentation('euro-sign', ' €', 2), 70);
+        $this->RegisterVariableFloat('Balance', $this->Translate('Balance'), $this->eosValuePresentation('euro-sign', ' €', 2), 80);
+        $this->RegisterVariableString('LastError', $this->Translate('Last error'), $this->eosValuePresentation('triangle-exclamation'), 90);
 
         $this->RegisterTimer('HealthPoll', 0, 'EOS_PollHealth($_IPS[\'TARGET\']);');
         $this->RegisterTimer('PlanRefresh', 0, 'EOS_FetchPlan($_IPS[\'TARGET\']);');

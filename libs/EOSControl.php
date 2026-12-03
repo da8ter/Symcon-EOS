@@ -92,9 +92,9 @@ if (!trait_exists('EOSControl')) {
             ], $position + 10);
             $this->EnableAction('ManualMode');
 
-            $this->RegisterVariableBoolean('FallbackActive', $this->Translate('Fallback active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xFF0000, 'Warning'), $position + 20);
+            $this->RegisterVariableBoolean('FallbackActive', $this->Translate('Fallback active'), $this->eosBoolPresentation('No', 'Yes', 0x808080, 0xFF0000, 'triangle-exclamation'), $position + 20);
             $this->RegisterVariableInteger('LastControl', $this->Translate('Last control'), $this->eosDateTimePresentation(), $position + 30);
-            $this->RegisterVariableString('LastControlResult', $this->Translate('Last control result'), $this->eosValuePresentation('Information'), $position + 40);
+            $this->RegisterVariableString('LastControlResult', $this->Translate('Last control result'), $this->eosValuePresentation('circle-info'), $position + 40);
         }
 
         protected function registerControlTimers(): void
