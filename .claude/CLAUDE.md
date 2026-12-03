@@ -1,6 +1,6 @@
 # Symcon-EOS
 
-Symcon-Bibliothek für Akkudoktor-EOS (Energy Optimization System): Symcon liefert Messwerte an EOS, holt den Fahrplan ab und schaltet Batterie, E-Auto und Haushaltsgerät herstellerneutral danach. Öffentliches Repo `da8ter/Symcon-EOS`, Arbeitszweig `main` (Änderungen als Branch + PR). Getestet mit EOS 0.4.0rc1 und Symcon 9.1, Mindestversion 8.1.
+Symcon-Bibliothek für Akkudoktor-EOS (Energy Optimization System): Symcon liefert Messwerte an EOS, holt den Fahrplan ab und schaltet Batterie, E-Auto und Haushaltsgerät herstellerneutral danach. Öffentliches Repo `da8ter/Symcon-EOS`, Arbeitszweig `main` (direkt dorthin, kein PR nötig). Getestet mit EOS 0.4.0rc1 und Symcon 9.1, Mindestversion 8.1.
 
 Projektwissen (Entscheidungen, EOS-Befunde, Test-Rezepte): **`.claude/docs/README.md`** – vor Änderungen an einem Bereich die passende Datei lesen. Offenes: `.claude/docs/stand.md`. Betriebsdaten dieses Rechners stehen in `CLAUDE.local.md` (nicht eingecheckt).
 
@@ -25,7 +25,7 @@ Aufbau der Attrappen: `tests/README.md`. Echter Kernel und echtes EOS: Live-Prü
 
 - **Commits:** ein Thema je Commit, deutsche Botschaft, **ohne** Co-Authored-By-Zeile. Prüfungen vorher.
 - **Nie** `git checkout`/`git restore` auf Dateien: Arbeitskopien enthalten nicht committete Arbeit.
-- **Push, PR und Release nur auf Zuruf.** Release: `build` und `date` in `library.json` hochsetzen („Release: Build N“).
+- **Push und Release nur auf Zuruf.** Release: `build` und `date` in `library.json` hochsetzen („Release: Build N“).
 - **Doku nachziehen:** Ändert ein Commit eine Entscheidung aus `docs/`, im selben Commit anpassen und das „Stand“-Datum erneuern. Neues gemessenes Symcon-Verhalten gehört ins Plattformwissen (unten), EOS-Verhalten nach `.claude/docs/entscheidungen/eos-befunde.md`.
 - **Öffentliches Repo:** keine IP-Adressen, Ports lokaler Systeme, Instanz-IDs, Token, Pfade unter `/Users/`, Anlagen- oder Tarifdaten des eigenen Haushalts – weder im Code noch in Tests, Doku oder Commit-Botschaften.
 - **Am EOS-Code wird nichts geändert**; Umgehungen für EOS-Eigenheiten gehören ins Modul.
