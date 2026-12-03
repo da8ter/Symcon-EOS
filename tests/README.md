@@ -17,8 +17,8 @@ stehen im Text der jeweiligen Prüfung.
 - **`bootstrap.php`**: SDK-Double mit einer `IPSModuleStrict`-Basisklasse (Eigenschaften, Attribute, Variablen,
   Timer im Speicher) und den benötigten `IPS_*`-Funktionen über eine kleine „Welt“ aus Zielvariablen, Aktionen,
   Skripten und Instanzen. `Translate` liefert den englischen Schlüssel unverändert.
-- **Darstellungen**: `RegisterVariable*` wirft wie Symcon 10.0 bei einem Parameter oder OPTIONS-Eintrag, den die
-  Darstellung für den Variablentyp nicht kennt (`PRESENTATION_PARAMETERS`, gelesen aus 10.0-10339 am 03.12.2026).
+- **Darstellungen**: `RegisterVariable*` wirft wie Symcon bei einem Parameter oder OPTIONS-Eintrag, den die
+  Darstellung für den Variablentyp nicht kennt (`PRESENTATION_PARAMETERS`, gelesen per `IPS_GetPresentations` am 03.12.2026).
 - **`$GLOBALS['sdkMode']`**: `live` (Standard) verhält sich wie Symcon 9.1, live gemessen am 23.09.2026:
   `RequestAction` liefert bei einem Fehler `false`, `IPS_RunActionWait` die PHP-Fehlerausgabe als Text, beide mit
   Warnung und ohne Ausnahme. `legacy` lässt die Doubles wie früher werfen.

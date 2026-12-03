@@ -31,8 +31,8 @@ const VARIABLE_PRESENTATION_VALUE_PRESENTATION = '{VALUE}', VARIABLE_PRESENTATIO
     VARIABLE_PRESENTATION_SLIDER = '{SLIDER}', VARIABLE_PRESENTATION_ENUMERATION = '{ENUM}', VARIABLE_PRESENTATION_DATE_TIME = '{DATETIME}';
 
 /**
- * Parameters each presentation accepts, read from Symcon 10.0-10339 (IPS_GetPresentations, 03.12.2026).
- * 10.0 refuses any other parameter or OPTIONS entry and does not create the variable; 9.1 ignored them.
+ * Parameters each presentation accepts, read via IPS_GetPresentations (03.12.2026).
+ * Symcon refuses any other parameter or OPTIONS entry and does not create the variable; older builds ignored them.
  * Keys: presentation => [parameters for all types, per variable type, allowed OPTIONS entries].
  */
 const PRESENTATION_PARAMETERS = [
@@ -49,7 +49,7 @@ const PRESENTATION_PARAMETERS = [
                       'PERCENTAGE', 'PREFIX', 'STEP_SIZE', 'SUFFIX', 'THOUSANDS_SEPARATOR', 'USAGE_TYPE'], [], []],
 ];
 
-/** Throws like Symcon 10.0 when a presentation carries a parameter or OPTIONS entry it does not define. */
+/** Throws like Symcon when a presentation carries a parameter or OPTIONS entry it does not define. */
 function checkPresentation(int $type, mixed $p, string $ident): void
 {
     if (!is_array($p)) {
